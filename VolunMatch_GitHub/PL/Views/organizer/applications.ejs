@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>VolunMatch | Manage Applications</title>
+
+    <link rel="stylesheet" href="/styles/style.css">
+</head>
+
+<body class="dashboard-page">
+
+    <%- include("../shared/message") %>
+
+
+    <!-- NAVBAR -->
+
+    <nav class="dashboard-nav">
+
+        <a href="/organizer/dashboard" class="logo">
+            VolunMatch
+        </a>
+
+        <div class="dashboard-nav-links">
+
+            <a href="/organizer/dashboard">Dashboard</a>
+
+            <a href="/organizer/opportunities" class="active">
+                My Opportunities
+            </a>
+
+            <a href="/organizer/opportunities/create">
+                Create Opportunity
+            </a>
+
+            <a href="/logout" class="logout-link">Logout</a>
+
+        </div>
+
+    </nav>
+
+
+    <!-- PAGE HEADER -->
+
+    <section class="opportunity-header">
+
+        <div>
+
+            <span class="dashboard-label">
+                Application Management
+            </span>
+
+            <h1>Applications for Shift #<%= shift.shiftID %></h1>
+
+            <p>
+                Review volunteer applications and manage participation.
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- CALCULATE ACCEPTED VOLUNTEERS -->
+
+    <%
+        let acceptedCount = 0;
+
+        applications.forEach(function(application) {
+
+            if (application.status === "Accepted") {
+                acceptedCount++;
+            }
+
+        });
+
+        const shiftDate = new Date(shift.shiftDate)
+            .toLocaleDateString("sv-SE");
+
+        const shiftStart = new Date(shiftDate + "T" + shift.startTime);
+
+        const shiftStarted = new Date() >= shiftStart;
+    %>
+
+
+    <main class="organizer-management-main">
+
+
+        <!-- SHIFT INFORMATION -->
+
+        <div class="organizer-summary">
+
+            <h2>Shift Information</h2>
+
+            <div class="organizer-summary-details">
+
+                <p>
+                    <strong>Date:</strong>
+                    <%= new Date(shift.shiftDate).toLocaleDateString() %>
+                </p>
+
+                <p>
+                    <strong>Start Time:</strong>
+                    <%= shift.startTime.substring(0, 5) %>
+                </p>
+
+                <p>
+                    <strong>End Time:</strong>
+                    <%= shift.endTime.substring(0, 5) %>
+                </p>
+
+                <p>
+                    <strong>Status:</strong>
+
+                    <span class="organizer-status <%= shift.status.toLowerCase() %>">
+                        <%= shift.status %>
+                    </span>
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <!-- CAPACITY INFORMATION -->
+
+        <section class="organizer-summary-grid">
+
+            <div class="organizer-summary-card">
+
+                <h3><%= shift.capacity %></h3>
+                <p>Total Capacity</p>
+
+            </div>
+
+            <div class="organizer-summary-card">
+
+                <h3><%= acceptedCount %></h3>
+                <p>Accepted Volunteers</p>
+
+            </div>
+
+            <div class="organizer-summary-card">
+
+                <h3><%= shift.capacity - acceptedCount %></h3>
+                <p>Remaining Places</p>
+
+            </div>
+
+            <div class="organizer-summary-card">
+
+                <h3><%= applications.length %></h3>
+                <p>Total Applications</p>
+
+            </div>
+
+        </section>
+
+
+        <!-- APPLICATIONS -->
+
+        <div class="opportunities-heading">
+
+            <span class="section-small-title">
+                Manage Participation
+            </span>
+
+            <h2>Volunteer Applications</h2>
+
+        </div>
+
+
+        <% if (applications.length === 0) { %>
+
+            <div class="empty-state">
+
+                <h3>No Applications Yet</h3>
+
+                <p>
+                    Volunteer applications will appear here.
+                </p>
+
+            </div>
+
+        <% } else { %>
+
+            <div class="organizer-table-container">
+
+                <table class="organizer-table">
+
+                    <thead>
+
+                        <tr>
+
+                            <th>ID</th>
+                            <th>Volunteer</th>
+                            <th>Applied At</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+
+                        </tr>
+
+                    </thead>
+
+                    <tbody>
+
+                        <% applications.forEach(function(application) { %>
+
+                            <tr>
+
+                                <td>
+                                    #<%= application.applicationID %>
+                                </td>
+
+
+                                <td>
+
+                                    <span class="organizer-volunteer-name">
+
+                                        <%= application.firstName %>
+                                        <%= application.lastName %>
+
+                                    </span>
+
+                                    <span class="organizer-volunteer-email">
+
+                                        <%= application.email %>
+
+                                    </span>
+
+                                </td>
+
+
+                                <td>
+
+                                    <%= new Date(application.appliedAt).toLocaleDateString() %>
+
+                                </td>
+
+
+                                <td>
+
+                                    <span class="organizer-status <%= application.status.toLowerCase() %>">
+
+                                        <%= application.status %>
+
+                                    </span>
+
+                                </td>
+
+
+                                <td>
+
+                                    <% if (application.status === "Pending") { %>
+
+                                        <div class="organizer-table-actions">
+
+                                            <% if (shift.status === "Open" && acceptedCount < shift.capacity && !shiftStarted) { %>
+
+                                                <form action="/organizer/applications/accept/<%= application.applicationID %>"
+                                                      method="POST">
+
+                                                    <button type="submit"
+                                                            class="organizer-btn organizer-accept-btn">
+
+                                                        Accept
+
+                                                    </button>
+
+                                                </form>
+
+                                            <% } else if (shift.status === "Closed") { %>
+
+                                                <span class="organizer-action-note">
+                                                    Shift is closed.
+                                                </span>
+
+                                            <% } else if (shiftStarted) { %>
+
+                                                <span class="organizer-action-note">
+                                                    Shift already started.
+                                                </span>
+
+                                            <% } else { %>
+
+                                                <span class="organizer-action-note">
+                                                    Capacity reached.
+                                                </span>
+
+                                            <% } %>
+
+
+                                            <form action="/organizer/applications/decline/<%= application.applicationID %>"
+                                                  method="POST">
+
+                                                <button type="submit"
+                                                        class="organizer-btn organizer-close-btn">
+
+                                                    Decline
+
+                                                </button>
+
+                                            </form>
+
+                                        </div>
+
+                                    <% } else { %>
+
+                                        <span class="organizer-action-note">
+                                            Processed
+                                        </span>
+
+                                    <% } %>
+
+                                </td>
+
+                            </tr>
+
+                        <% }); %>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        <% } %>
+
+
+        <a href="/organizer/shifts/<%= shift.opportunityID %>"
+           class="organizer-form-back">
+
+            ← Back to Shifts
+
+        </a>
+
+    </main>
+
+
+    <footer>
+
+        <div><strong>VolunMatch</strong></div>
+
+        <div>
+            © 2026 VolunMatch. Connecting people with purpose.
+        </div>
+
+    </footer>
+
+</body>
+
+</html>

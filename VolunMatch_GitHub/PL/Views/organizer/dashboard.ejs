@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>VolunMatch | Organizer Dashboard</title>
+
+    <link rel="stylesheet" href="/styles/style.css">
+</head>
+
+<body class="dashboard-page">
+
+    <%- include("../shared/message") %>
+
+    <!-- NAVBAR -->
+
+    <nav class="dashboard-nav">
+
+        <a href="/organizer/dashboard" class="logo">
+            VolunMatch
+        </a>
+
+        <div class="dashboard-nav-links">
+
+            <a href="/organizer/dashboard" class="active">
+                Dashboard
+            </a>
+
+            <a href="/organizer/opportunities">
+                My Opportunities
+            </a>
+
+            <a href="/organizer/opportunities/create">
+                Create Opportunity
+            </a>
+
+            <a href="/logout" class="logout-link">
+                Logout
+            </a>
+
+        </div>
+
+    </nav>
+
+
+    <!-- WELCOME HERO -->
+
+    <section class="dashboard-hero">
+
+        <div class="dashboard-hero-content">
+
+            <span class="dashboard-label">
+                Organizer Dashboard
+            </span>
+
+            <h1>
+                Create Opportunities. Inspire Change.
+            </h1>
+
+            <p>
+                Organize meaningful volunteering activities,
+                manage your shifts, connect with volunteers
+                and make a positive impact on your community.
+            </p>
+
+            <a href="/organizer/opportunities/create"
+               class="dashboard-main-btn">
+                Create an Opportunity
+            </a>
+
+        </div>
+
+    </section>
+
+
+    <!-- QUICK ACTIONS -->
+
+    <main class="dashboard-main">
+
+        <div class="dashboard-heading">
+
+            <div>
+
+                <span class="section-small-title">
+                    Quick Access
+                </span>
+
+                <h2>
+                    Manage Your Volunteering Activities
+                </h2>
+
+            </div>
+
+            <p>
+                Everything you need to organize opportunities
+                and coordinate volunteers in one place.
+            </p>
+
+        </div>
+
+
+        <section class="dashboard-cards">
+
+            <!-- CREATE OPPORTUNITY -->
+
+            <a href="/organizer/opportunities/create"
+               class="dashboard-card">
+
+                <div class="dashboard-card-number">
+                    01
+                </div>
+
+                <div class="dashboard-card-content">
+
+                    <h3>Create Opportunity</h3>
+
+                    <p>
+                        Create new volunteering opportunities
+                        and invite volunteers to participate.
+                    </p>
+
+                    <span class="dashboard-card-link">
+                        Create opportunity →
+                    </span>
+
+                </div>
+
+            </a>
+
+
+            <!-- MANAGE OPPORTUNITIES -->
+
+            <a href="/organizer/opportunities"
+               class="dashboard-card">
+
+                <div class="dashboard-card-number">
+                    02
+                </div>
+
+                <div class="dashboard-card-content">
+
+                    <h3>Manage Opportunities</h3>
+
+                    <p>
+                        View, edit and close your existing
+                        opportunities and manage their shifts.
+                    </p>
+
+                    <span class="dashboard-card-link">
+                        View opportunities →
+                    </span>
+
+                </div>
+
+            </a>
+
+
+            <!-- MANAGE VOLUNTEERS -->
+
+            <a href="/organizer/opportunities"
+               class="dashboard-card">
+
+                <div class="dashboard-card-number">
+                    03
+                </div>
+
+                <div class="dashboard-card-content">
+
+                    <h3>Manage Volunteers</h3>
+
+                    <p>
+                        Select an opportunity and shift to
+                        review applications and record
+                        volunteer attendance.
+                    </p>
+
+                    <span class="dashboard-card-link">
+                        Manage volunteers →
+                    </span>
+
+                </div>
+
+            </a>
+
+        </section>
+
+
+        <!-- IMPACT SECTION -->
+
+        <section class="volunteer-impact">
+
+            <div class="volunteer-impact-text">
+
+                <span class="section-small-title">
+                    Make a Difference
+                </span>
+
+                <h2>
+                    Bring People Together for a Purpose
+                </h2>
+
+                <p>
+                    Every opportunity you create gives volunteers
+                    a chance to contribute to their community.
+                    Together, we can create meaningful change.
+                </p>
+
+                <a href="/organizer/opportunities/create"
+                   class="impact-action-btn">
+                    Start Organizing
+                </a>
+
+            </div>
+
+            <div class="volunteer-impact-image">
+
+                <img src="/assets/impact-tree.jpg"
+                     alt="Creating a positive community impact">
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- FOOTER -->
+
+    <footer>
+
+        <div>
+            <strong>VolunMatch</strong>
+        </div>
+
+        <div>
+            © 2026 VolunMatch. Connecting people with purpose.
+        </div>
+
+    </footer>
+
+</body>
+
+</html>

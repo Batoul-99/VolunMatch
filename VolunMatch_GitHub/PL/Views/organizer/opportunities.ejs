@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>VolunMatch | My Opportunities</title>
+
+    <link rel="stylesheet" href="/styles/style.css">
+</head>
+
+<body class="dashboard-page">
+
+    <%- include("../shared/message") %>
+
+    <!-- NAVBAR -->
+
+    <nav class="dashboard-nav">
+
+        <a href="/organizer/dashboard" class="logo">
+            VolunMatch
+        </a>
+
+        <div class="dashboard-nav-links">
+
+            <a href="/organizer/dashboard">
+                Dashboard
+            </a>
+
+            <a href="/organizer/opportunities" class="active">
+                My Opportunities
+            </a>
+
+            <a href="/organizer/opportunities/create">
+                Create Opportunity
+            </a>
+
+            <a href="/logout" class="logout-link">
+                Logout
+            </a>
+
+        </div>
+
+    </nav>
+
+
+    <!-- PAGE HEADER -->
+
+    <section class="opportunity-header">
+
+        <div>
+
+            <span class="dashboard-label">
+                Organizer Opportunities
+            </span>
+
+            <h1>Manage Your Opportunities</h1>
+
+            <p>
+                Create meaningful volunteering opportunities,
+                organize shifts and manage your activities
+                in one place.
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- OPPORTUNITIES -->
+
+    <main class="opportunities-main">
+
+        <div class="opportunities-heading organizer-heading">
+
+            <div>
+
+                <span class="section-small-title">
+                    Your Activities
+                </span>
+
+                <h2>My Opportunities</h2>
+
+            </div>
+
+            <a href="/organizer/opportunities/create"
+               class="impact-action-btn">
+
+                + Create Opportunity
+
+            </a>
+
+        </div>
+
+
+        <% if (opportunities.length === 0) { %>
+
+            <div class="empty-state">
+
+                <div class="empty-state-icon">
+                    +
+                </div>
+
+                <h3>No Opportunities Yet</h3>
+
+                <p>
+                    You haven't created any opportunities yet.
+                    Create your first opportunity to get started.
+                </p>
+
+                <a href="/organizer/opportunities/create"
+                   class="impact-action-btn">
+
+                    Create Opportunity
+
+                </a>
+
+            </div>
+
+        <% } else { %>
+
+            <section class="opportunities-grid">
+
+                <% opportunities.forEach(function(opportunity) { %>
+
+                    <article class="opportunity-card">
+
+                        <div class="opportunity-card-top">
+
+                            <span class="opportunity-category">
+                                <%= opportunity.category %>
+                            </span>
+
+                            <span class="opportunity-status <%= opportunity.status.toLowerCase() %>">
+                                <%= opportunity.status %>
+                            </span>
+
+                        </div>
+
+
+                        <h3><%= opportunity.title %></h3>
+
+                        <p class="opportunity-description">
+                            <%= opportunity.description %>
+                        </p>
+
+
+                        <div class="opportunity-info">
+
+                            <div>
+
+                                <span class="opportunity-info-label">
+                                    Location
+                                </span>
+
+                                <strong>
+                                    <%= opportunity.location %>
+                                </strong>
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- ORGANIZER ACTIONS -->
+
+                        <div class="organizer-card-actions">
+
+                            <a href="/organizer/shifts/<%= opportunity.opportunityID %>"
+                               class="opportunity-details-btn">
+
+                                View Shifts
+
+                            </a>
+
+                            <a href="/organizer/opportunities/edit/<%= opportunity.opportunityID %>"
+                               class="organizer-btn organizer-edit-btn">
+
+                                Edit Opportunity
+
+                            </a>
+
+
+                            <% if (opportunity.status === "Open") { %>
+
+                                <a href="/organizer/shifts/create/<%= opportunity.opportunityID %>"
+                                   class="organizer-btn organizer-create-btn">
+
+                                    + Create Shift
+
+                                </a>
+
+                                <form action="/organizer/opportunities/close/<%= opportunity.opportunityID %>"
+                                      method="POST">
+
+                                    <button type="submit"
+                                            class="organizer-btn organizer-close-btn">
+
+                                        Close Opportunity
+
+                                    </button>
+
+                                </form>
+
+                            <% } %>
+
+                        </div>
+
+                    </article>
+
+                <% }); %>
+
+            </section>
+
+        <% } %>
+
+    </main>
+
+
+    <!-- FOOTER -->
+
+    <footer>
+
+        <div>
+            <strong>VolunMatch</strong>
+        </div>
+
+        <div>
+            © 2026 VolunMatch. Connecting people with purpose.
+        </div>
+
+    </footer>
+
+</body>
+
+</html>

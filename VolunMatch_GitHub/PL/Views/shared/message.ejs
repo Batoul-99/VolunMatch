@@ -1,0 +1,27 @@
+<% if(typeof message !== "undefined" && message){ %>
+
+    <div
+        id="flashMessage"
+        class="message <%= (typeof messageType !== "undefined" && messageType) ? messageType : "info" %>"
+    >
+        <%= message %>
+    </div>
+
+    <script>
+        setTimeout(function(){
+            const message = document.getElementById("flashMessage");
+            if(message){
+
+                message.style.opacity = "0";
+                message.style.transform = "translateY(-10px)";
+
+                setTimeout(function(){
+                    message.remove();
+                }, 400);
+
+            }
+
+        }, 4000);
+    </script>
+
+<% } %>

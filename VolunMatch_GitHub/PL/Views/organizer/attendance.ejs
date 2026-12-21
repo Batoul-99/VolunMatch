@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>VolunMatch | Manage Attendance</title>
+
+    <link rel="stylesheet" href="/styles/style.css">
+</head>
+
+<body class="dashboard-page">
+
+    <%- include("../shared/message") %>
+
+
+    <!-- NAVBAR -->
+
+    <nav class="dashboard-nav">
+
+        <a href="/organizer/dashboard" class="logo">
+            VolunMatch
+        </a>
+
+        <div class="dashboard-nav-links">
+
+            <a href="/organizer/dashboard">Dashboard</a>
+
+            <a href="/organizer/opportunities" class="active">
+                My Opportunities
+            </a>
+
+            <a href="/organizer/opportunities/create">
+                Create Opportunity
+            </a>
+
+            <a href="/logout" class="logout-link">Logout</a>
+
+        </div>
+
+    </nav>
+
+
+    <!-- PAGE HEADER -->
+
+    <section class="opportunity-header">
+
+        <div>
+
+            <span class="dashboard-label">
+                Attendance Management
+            </span>
+
+            <h1>Attendance for Shift #<%= shift.shiftID %></h1>
+
+            <p>
+                Record volunteer attendance and completed hours.
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- CHECK WHETHER SHIFT HAS ENDED -->
+
+    <%
+        const shiftDate = new Date(shift.shiftDate)
+            .toLocaleDateString("sv-SE");
+
+        const shiftEnd = new Date(shiftDate + "T" + shift.endTime);
+
+        const shiftEnded = new Date() >= shiftEnd;
+    %>
+
+
+    <main class="organizer-management-main">
+
+
+        <!-- SHIFT INFORMATION -->
+
+        <div class="organizer-summary">
+
+            <h2>Shift Information</h2>
+
+            <div class="organizer-summary-details">
+
+                <p>
+                    <strong>Date:</strong>
+                    <%= new Date(shift.shiftDate).toLocaleDateString() %>
+                </p>
+
+                <p>
+                    <strong>Start Time:</strong>
+                    <%= shift.startTime.substring(0, 5) %>
+                </p>
+
+                <p>
+                    <strong>End Time:</strong>
+                    <%= shift.endTime.substring(0, 5) %>
+                </p>
+
+                <p>
+                    <strong>Accepted Volunteers:</strong>
+                    <%= volunteers.length %>
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <!-- ATTENDANCE WARNING -->
+
+        <% if (!shiftEnded) { %>
+
+            <div class="organizer-notice">
+
+                Attendance can only be recorded after the shift ends.
+
+            </div>
+
+        <% } %>
+
+
+        <!-- VOLUNTEERS -->
+
+        <div class="opportunities-heading">
+
+            <span class="section-small-title">
+                Volunteer Participation
+            </span>
+
+            <h2>Accepted Volunteers</h2>
+
+        </div>
+
+
+        <% if (volunteers.length === 0) { %>
+
+            <div class="empty-state">
+
+                <h3>No Accepted Volunteers</h3>
+
+                <p>
+                    There are no accepted volunteers for this shift.
+                </p>
+
+            </div>
+
+        <% } else { %>
+
+            <div class="organizer-table-container">
+
+                <table class="organizer-table">
+
+                    <thead>
+
+                        <tr>
+
+                            <th>ID</th>
+                            <th>Volunteer</th>
+                            <th>Attendance</th>
+                            <th>Completed Hours</th>
+                            <th>Actions</th>
+
+                        </tr>
+
+                    </thead>
+
+
+                    <tbody>
+
+                        <% volunteers.forEach(function(volunteer) { %>
+
+                            <tr>
+
+                                <td>
+                                    #<%= volunteer.applicationID %>
+                                </td>
+
+
+                                <td>
+
+                                    <span class="organizer-volunteer-name">
+
+                                        <%= volunteer.firstName %>
+                                        <%= volunteer.lastName %>
+
+                                    </span>
+
+                                    <span class="organizer-volunteer-email">
+
+                                        <%= volunteer.email %>
+
+                                    </span>
+
+                                </td>
+
+
+                                <!-- ATTENDANCE STATUS -->
+
+                                <td>
+
+                                    <% if (volunteer.attendanceStatus) { %>
+
+                                        <span class="organizer-status <%= volunteer.attendanceStatus.toLowerCase() %>">
+
+                                            <%= volunteer.attendanceStatus %>
+
+                                        </span>
+
+                                    <% } else { %>
+
+                                        <span class="organizer-status not-recorded">
+
+                                            Not Recorded
+
+                                        </span>
+
+                                    <% } %>
+
+                                </td>
+
+
+                                <!-- COMPLETED HOURS -->
+
+                                <td>
+
+                                    <% if (volunteer.attendanceStatus) { %>
+
+                                        <%= volunteer.hoursCompleted %> hrs
+
+                                    <% } else { %>
+
+                                        —
+
+                                    <% } %>
+
+                                </td>
+
+
+                                <!-- ATTENDANCE ACTIONS -->
+
+                                <td>
+
+                                    <% if (volunteer.attendanceStatus) { %>
+
+                                        <span class="organizer-action-note">
+
+                                            Recorded
+
+                                        </span>
+
+                                    <% } else if (shiftEnded) { %>
+
+                                        <div class="organizer-table-actions">
+
+                                            <form action="/organizer/attendance/mark/<%= volunteer.applicationID %>"
+                                                  method="POST">
+
+                                                <button type="submit"
+                                                        name="attendanceStatus"
+                                                        value="Attended"
+                                                        class="organizer-btn organizer-accept-btn">
+
+                                                    Mark Attended
+
+                                                </button>
+
+
+                                                <button type="submit"
+                                                        name="attendanceStatus"
+                                                        value="Absent"
+                                                        class="organizer-btn organizer-close-btn">
+
+                                                    Mark Absent
+
+                                                </button>
+
+                                            </form>
+
+                                        </div>
+
+                                    <% } else { %>
+
+                                        <span class="organizer-action-note">
+
+                                            Waiting for shift to end
+
+                                        </span>
+
+                                    <% } %>
+
+                                </td>
+
+                            </tr>
+
+                        <% }); %>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        <% } %>
+
+
+        <a href="/organizer/shifts/<%= shift.opportunityID %>"
+           class="organizer-form-back">
+
+            ← Back to Shifts
+
+        </a>
+
+    </main>
+
+
+    <footer>
+
+        <div><strong>VolunMatch</strong></div>
+
+        <div>
+            © 2026 VolunMatch. Connecting people with purpose.
+        </div>
+
+    </footer>
+
+</body>
+
+</html>

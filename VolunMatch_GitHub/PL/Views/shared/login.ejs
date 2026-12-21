@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>VolunMatch | Login</title>
+
+    <link rel="stylesheet" href="/styles/style.css">
+</head>
+
+<body class="auth-page">
+
+    <a href="/" class="auth-brand">
+        VolunMatch
+    </a>
+
+    <main class="auth-wrapper">
+
+        <section class="auth-card">
+
+            <div class="auth-visual">
+
+                <div class="auth-visual-content">
+
+                    <span class="auth-label">
+                        Volunteer • Connect • Impact
+                    </span>
+
+                    <h1>
+                        Welcome Back
+                    </h1>
+
+                    <p>
+                        Every contribution matters.
+                        Login and continue making a difference
+                        through meaningful volunteer opportunities.
+                    </p>
+
+                    <a href="/" class="auth-home-link">
+                        ← Back to Home
+                    </a>
+
+                </div>
+
+            </div>
+
+
+            <div class="auth-form-panel">
+
+                <div class="auth-form-content">
+
+                    <span class="auth-small-title">
+                        Welcome to VolunMatch
+                    </span>
+
+                    <h2>
+                        Login to your account
+                    </h2>
+
+                    <p class="auth-description">
+                        Enter your email and password to continue.
+                    </p>
+
+
+                    <%- include("../shared/message") %>
+
+
+                    <form action="/login" method="POST" class="auth-form">
+
+                        <div class="form-group">
+
+                            <label for="email">
+                                Email Address
+                            </label>
+
+                            <input
+                                type="email"
+                                id="email"
+                                name="email"
+                                placeholder="Enter your email"
+                                autocomplete="email"
+                                required
+                            >
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label for="password">
+                                Password
+                            </label>
+
+                            <input
+                                type="password"
+                                id="password"
+                                name="password"
+                                placeholder="Enter your password"
+                                autocomplete="current-password"
+                                required
+                            >
+
+                        </div>
+
+
+                        <button type="submit" class="auth-submit">
+                            Login
+                        </button>
+
+                    </form>
+
+
+                    <p class="auth-switch">
+
+                        Don't have an account?
+
+                        <a href="/signup">
+                            Create an account
+                        </a>
+
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</body>
+
+</html>
